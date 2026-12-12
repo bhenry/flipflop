@@ -50,4 +50,24 @@ for dr, dw in zip(instructions, reversed(instructions)):
 
 print("part2:", temp)
 
-part3 = 0
+pos = 0
+temps = [0] * 100
+
+for r, w in zip(instructions, reversed(instructions)):
+    r = r.strip()
+    w = w.strip()
+    if r == "<":
+        pos -= 1
+        if pos == -1: pos = 99
+    elif r == ">":
+        pos += 1
+        if pos == 100: pos = 0
+    if w == "<":
+        pos += 1
+        if pos == 100: pos = 0
+    elif w == ">":
+        pos -= 1
+        if pos == -1: pos = 99
+    temps[pos] += 1
+
+print("part3:", max(temps) * (1 + temps.index(max(temps))))
