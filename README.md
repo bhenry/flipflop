@@ -1,3 +1,5 @@
+https://flipflop.slome.org/
+
 ## build
 ```
 make init # destroy and build
