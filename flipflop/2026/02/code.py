@@ -12,11 +12,6 @@ sample = """
 """
 # lines = sample.strip().split("\n")
 
-part1 = 0
-for instruction in instructions:
-    inst = instruction.strip()
-
-hall = list(range(100))
 pos = 0
 temps = [0] * 100
 
@@ -30,9 +25,29 @@ for inst in instructions:
         if pos == 100: pos = 0
     temps[pos] += 1
 
-print(max(temps) * (1 + temps.index(max(temps))))
+print("part1:", max(temps) * (1 + temps.index(max(temps))))
 
-part2 = 0
+r = 0
+w = 0
+temp = 0
 
+for dr, dw in zip(instructions, reversed(instructions)):
+    dr = dr.strip()
+    dw = dw.strip()
+    if dr == "<":
+        r -= 1
+        if r == -1: r = 99
+    elif dr == ">":
+        r += 1
+        if r == 100: r = 0
+    if dw == "<":
+        w -= 1
+        if w == -1: w = 99
+    elif dw == ">":
+        w += 1
+        if w == 100: w = 0
+    if r == w: temp += 1
+
+print("part2:", temp)
 
 part3 = 0
